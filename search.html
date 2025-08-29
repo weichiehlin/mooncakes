@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <title>搜尋結果</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ccb18f;
+            color: #333;
+            font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            background-color: white;
+            /* 加個背景讓空白區塊不突兀 */
+        }
+
+        .card {
+            background: linear-gradient(to bottom right, #fffdf5, #fef1e6);
+            /* 淡米色漸層 */
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border: none;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover {
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .card-hover:hover {
+            animation: breathing 1.5s infinite;
+        }
+
+        @keyframes breathing {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .card-body {
+            position: relative;
+        }
+
+        .cart-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+        }
+
+        .card-img-top:hover {
+            animation: breathing 1.5s infinite;
+        }
+
+        .custom-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body class="container py-4">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- 商品分類 -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-flex flex-row">
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link " href="mooncake.html">月餅禮盒</a>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#">蛋黃酥禮盒</a>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#">鳳梨酥禮盒</a>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#">堅果禮盒</a>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="#">日本禮盒</a>
+                    </li>
+
+                    <li class="nav-item me-3">
+                        <a class="nav-link" href="index.html">回首頁</a>
+                    </li>
+
+                </ul>
+
+
+
+                <!-- 搜尋欄 -->
+                <form class="d-flex me-3" role="search">
+                    <input class="form-control me-2" type="search" placeholder="搜尋商品" aria-label="Search"
+                        style="max-width: 200px;">
+                    <button class="btn btn-light" type="submit">搜尋</button>
+                </form>
+
+                <!-- 購物車 / 登入 -->
+                <a href="shoppong.html" class="btn btn-outline-light me-2 position-relative">
+                    🛒 購物車
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                        id="cart-count">
+                        0
+                    </span>
+                </a>
+                <a href="#" class="btn btn-light">登入</a>
+            </div>
+        </div>
+    </nav>
+    <h2>搜尋結果</h2>
+    <div id="results" class="row mt-3"></div>
+
+    <script>
+        // 模擬產品資料（實際可從 JSON 檔 fetch 載入）
+        const products = [
+            {
+                name: "寶可夢月餅禮盒",
+                quantity: "6入",
+                shelfLife: "常溫保存30天",
+                price: 1099,
+                img: "./月餅/寶可夢月餅.jpg",
+                size: "25cm * 8cm * 5cm"
+            },
+            {
+                name: "芋泥流心月餅禮盒",
+                quantity: "9入",
+                shelfLife: "常溫保存14天",
+                price: 799,
+                img: "./月餅/三統-芋泥.jpg",
+                size: "20cm * 15cm * 12cm"
+            },
+            {
+                name: "四式月餅禮盒",
+                description: "8入",
+                shelfLife: "常溫保存14天",
+                price: 999,
+                img: "./月餅/四式月餅.jpg",
+                size: "25cm * 8cm * 5cm"
+            },
+            {
+                name: "流心四式月餅禮盒",
+                description: "8入",
+                shelfLife: "常溫保存30天",
+                price: 899,
+                img: "./月餅/美心 四式.jpg",
+                size: "20cm * 15cm * 12cm"
+            },
+            {
+                name: "雙式月餅禮盒",
+                description: "8入",
+                shelfLife: "常溫保存30天",
+                price: 799,
+                img: "./月餅/美心 雙式.jpg",
+                size: "20cm * 15cm * 12cm"
+            },
+            {
+                name: "流心千層酥禮盒",
+                description: "6入",
+                shelfLife: "常溫保存30天",
+                price: 799,
+                img: "./月餅/流心千層酥禮盒6入＿大檔無二.jpg",
+                size: "15cm * 15cm * 10cm"
+            },
+            {
+                name: "東方之珠月餅禮盒",
+                description: "6入",
+                shelfLife: "常溫保存30天",
+                price: 1299,
+                img: "./月餅/美心-東方之珠.jpg",
+                size: "30cm * 25cm * 10cm"
+            },
+            {
+                name: "迷你奶皇月餅禮盒",
+                description: "8入",
+                shelfLife: "常溫保存30天",
+                price: 1299,
+                img: "./月餅/迷你奶皇.jpg",
+                size: "25cm * 8cm * 5cm"
+            },
+        ];
+
+        // 取得搜尋參數
+        const params = new URLSearchParams(window.location.search);
+        const keyword = params.get("q")?.toLowerCase() || "";
+
+        const resultsContainer = document.getElementById("results");
+
+        const filtered = products.filter(p => p.name.toLowerCase().includes(keyword));
+
+        if (filtered.length === 0) {
+            resultsContainer.innerHTML = `<p class="text-danger">找不到與「${keyword}」相關的商品。</p>`;
+        } else {
+            resultsContainer.innerHTML = filtered.map((p, index) => `
+    <div class="col-md-4 mb-4 product-card">
+        <div class="card h-100">
+            <img src="${p.img}" class="card-img-top" alt="${p.name}" style="height: 200px; object-fit: cover;">
+            <div class="card-body">
+                <h5 class="card-title">${p.name}</h5>
+                <p class="card-text">產品內容：${p.quantity}</p>
+                ${p.size ? `<p class="card-text">外盒尺寸：${p.size}</p>` : ""}
+                <p class="card-text">保存方式：${p.shelfLife}</p>
+                <p class="card-text text-danger fw-bold">$${p.price}</p>
+
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <label for="qty-${index}" class="form-label mb-0">數量：</label>
+                    <select id="qty-${index}" class="form-select form-select-sm product-qty" style="width: 80px;">
+                        ${[...Array(10).keys()].map(i => `<option value="${i + 1}">${i + 1}</option>`).join('')}
+                    </select>
+                </div>
+
+                <button class="btn btn-sm btn-primary cart-btn"
+                    data-id="product${index}"
+                    data-name="${p.name}"
+                    data-price="${p.price}">
+                    加入購物車
+                </button>
+            </div>
+        </div>
+    </div>
+`).join('');
+        }
+    </script>
+
+    <script>
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let total = 0;
+            cart.forEach(item => {
+                total += item.qty;
+            });
+
+            document.getElementById("cart-count").textContent = total;
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            updateCartCount(); // 頁面一載入就更新
+
+            const buttons = document.querySelectorAll(".cart-btn");
+
+            buttons.forEach((btn) => {
+                btn.addEventListener("click", function () {
+                    const id = this.dataset.id;
+                    const name = this.dataset.name;
+                    const price = parseInt(this.dataset.price);
+
+                    // 找到同一個卡片內的 input 數量欄位
+                    const cardBody = this.closest('.card-body');
+                    const qtyInput = cardBody.querySelector('.product-qty');
+                    const qty = parseInt(qtyInput.value, 10) || 1; // 預設最少是 1
+
+                    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+                    const existing = cart.find(item => item.id === id);
+                    if (existing) {
+                        existing.qty += qty; // ✅ 改為加選擇的數量
+                    } else {
+                        cart.push({ id, name, price, qty });
+                    }
+
+                    localStorage.setItem("cart", JSON.stringify(cart));
+                    updateCartCount(); // 更新數字
+                    alert(`✅ 已加入購物車：${name} × ${qty}`);
+                });
+            });
+        });
+    </script>
+    <script>
+        document.querySelector("#searchForm").addEventListener("submit", function (e) {
+            e.preventDefault(); // 防止表單提交
+            const keyword = document.querySelector("#searchInput").value.trim().toLowerCase();
+
+            // 所有商品卡片
+            const cards = document.querySelectorAll(".product-card");
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase(); // 取得商品卡片文字
+                if (text.includes(keyword)) {
+                    card.style.display = ""; // 顯示
+                } else {
+                    card.style.display = "none"; // 隱藏
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

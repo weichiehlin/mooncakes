@@ -204,16 +204,15 @@
                 <!-- 商品分類 -->
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 d-flex flex-row">
                     <li class="nav-item dropdown me-3">
-                        <a class="nav-link "
-                            href="http://127.0.0.1:5500/%E6%9C%88%E9%A4%85%E7%A6%AE%E7%9B%92.html">月餅禮盒</a>
+                        <a class="nav-link " href="mooncake.html">月餅禮盒</a>
                     </li>
 
                     <li class="nav-item me-3">
-                        <a class="nav-link" href="#">蛋黃酥禮盒</a>
+                        <a class="nav-link" href="eggmooncake.html">蛋黃酥禮盒</a>
                     </li>
 
                     <li class="nav-item me-3">
-                        <a class="nav-link" href="#">鳳梨酥禮盒</a>
+                        <a class="nav-link" href="pinapple.html">鳳梨酥禮盒</a>
                     </li>
 
                     <li class="nav-item me-3">
@@ -225,7 +224,7 @@
                     </li>
 
                     <li class="nav-item me-3">
-                        <a class="nav-link" href="http://127.0.0.1:5500/%E9%A6%96%E9%A0%81.html">回首頁</a>
+                        <a class="nav-link" href="index.html">回首頁</a>
                     </li>
 
                 </ul>
@@ -233,15 +232,14 @@
 
 
                 <!-- 搜尋欄 -->
-                <form class="d-flex me-3" role="search">
-                    <input class="form-control me-2" type="search" placeholder="搜尋商品" aria-label="Search"
+                <form class="d-flex me-3" role="search" method="GET" action="search.html">
+                    <input class="form-control me-2" name="q" type="search" placeholder="搜尋商品" aria-label="Search"
                         style="max-width: 200px;">
                     <button class="btn btn-light" type="submit">搜尋</button>
                 </form>
 
                 <!-- 購物車 / 登入 -->
-                <a href="http://127.0.0.1:5500/%E8%B3%BC%E7%89%A9%E8%BB%8A%E9%A0%81%E9%9D%A2.html"
-                    class="btn btn-outline-light me-2 position-relative">🛒 購物車
+                <a href="shoppong.html" class="btn btn-outline-light me-2 position-relative">🛒 購物車
                     <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
                         id="cart-count">
                         0
@@ -471,8 +469,8 @@
                                 <option value="10">10</option>
                             </select>
                         </div>
-                        <button class="btn btn-sm btn-primary cart-btn" data-id="product7"
-                        data-name="東方之珠禮盒" data-price="1299">加入購物車</button>
+                        <button class="btn btn-sm btn-primary cart-btn" data-id="product7" data-name="東方之珠禮盒"
+                            data-price="1299">加入購物車</button>
                     </div>
                 </div>
             </div>
@@ -501,8 +499,8 @@
                                 <option value="10">10</option>
                             </select>
                         </div>
-                        <button class="btn btn-sm btn-primary cart-btn" data-id="product22"
-                        data-name="特賞雙輝禮盒" data-price="1699">加入購物車</button>
+                        <button class="btn btn-sm btn-primary cart-btn" data-id="product22" data-name="特賞雙輝禮盒"
+                            data-price="1699">加入購物車</button>
                     </div>
                 </div>
             </div>
@@ -514,7 +512,7 @@
                         <h5 class="card-title">迷你奶皇月餅禮盒</h5>
                         <p class="card-text">產品內容：8入</p>
                         <p class="card-text">外盒尺寸：25*8*5cm</p>
-                        <p class="card-text">保存方法：常溫保存14天</p>
+                        <p class="card-text">保存方法：常溫保存30天</p>
                         <p class="fw-bold text-danger mt-auto">$1799</p>
                         <div class="mb-2">
                             <label>數量：</label>
@@ -531,8 +529,8 @@
                                 <option value="10">10</option>
                             </select>
                         </div>
-                        <button class="btn btn-sm btn-primary cart-btn" data-id="product23"
-                        data-name="東方之珠禮盒" data-price="1799">加入購物車</button>
+                        <button class="btn btn-sm btn-primary cart-btn" data-id="product23" data-name="東方之珠禮盒"
+                            data-price="1799">加入購物車</button>
                     </div>
                 </div>
             </div>
@@ -642,6 +640,24 @@
                     updateCartCount(); // 更新數字
                     alert(`✅ 已加入購物車：${name} × ${qty}`);
                 });
+            });
+        });
+    </script>
+    <script>
+        document.querySelector("#searchForm").addEventListener("submit", function (e) {
+            e.preventDefault(); // 防止表單提交
+            const keyword = document.querySelector("#searchInput").value.trim().toLowerCase();
+
+            // 所有商品卡片
+            const cards = document.querySelectorAll(".product-card");
+
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase(); // 取得商品卡片文字
+                if (text.includes(keyword)) {
+                    card.style.display = ""; // 顯示
+                } else {
+                    card.style.display = "none"; // 隱藏
+                }
             });
         });
     </script>
